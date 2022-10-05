@@ -1,4 +1,4 @@
-### type_rttov_atm
+# type_rttov_atm
 
 **Description:** Pointer array containing the atmospheric description useful for running RTTOV.
 
