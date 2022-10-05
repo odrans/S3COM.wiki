@@ -29,8 +29,6 @@ Array (pointer) containing the atmospheric description read by RTTOV
 
 <details>
   <summary> <b>Click for Fortran code</b> </summary>
-Fortran code:
-
 ```Fortran
   type type_rttov_atm
      integer, pointer :: &
