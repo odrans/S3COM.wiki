@@ -2,7 +2,7 @@
 
 Array (pointer) containing the atmospheric description read by RTTOV
 
-| Name | Dimensions | Units | Description | Comments | 
+| Name | Dimensions | Units | Description | Comments |
 | ---- | ---------- | ----- | ----------- | ------- |
 | npoints | - | - | Number of profiles in atmospheric model |
 | nlevels | - | - | Number of vertical levels in atmospheric model | 
@@ -18,14 +18,14 @@ Array (pointer) containing the atmospheric description read by RTTOV
 | q2m | npoints |  kg/kg | 2-m water pressure |
 | lsmask | npoints | - | Surface type | land = 0; sea = 1; seaice = 2 |
 | p | npoints, nlevels | hPa | Pressure levels | 
-| z | npoints, nlevels | m | Height levels | 
+| z | npoints, nlevels | m | Height levels | Not used |
 | t | npoints, nlevels | hPa | Temperature on levels |
 | q | npoints, nlevels | kg/kg | Water vapour on levels |
 | tca | npoints, nlayers | - | Cloud fraction |
 | iwc | npoints, nlayers | kg/m3 | Ice Water Content |
-| lwc | npoints, nlayers | kg/m3 | Liquid Water Content |
+| lwc | npoints, nlayers | kg/m3 | Liquid Water Content | Not used |
 | reff | npoints, nlayers | microns | Cloud droplet effective radius |
-| cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration |
+| cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration | Not used |
 
 Fortran code:
 
