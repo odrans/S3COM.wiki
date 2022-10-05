@@ -1,0 +1,65 @@
+# Array types
+
+
+### type_rttov_atm
+
+Array (pointer) containing the atmospheric description read by RTTOV
+
+| Name | Dimensions | Units | Description | Comments | 
+| ---- | ---------- | ----- | ----------- | ------- |
+| npoints | - | - | Number of profiles in atmospheric model |
+| nlevels | - | - | Number of vertical levels in atmospheric model | 
+| nlayers | - | - | Number of layers in atmospheric model (nlevels - 1) |
+| lat | npoints | deg North | Surface skin temperature | -90° to 90° |
+| lon | npoints | deg East| Surface skin temperature | 0° - 360° |
+| t_skin | npoints | K | Surface skin temperature | 
+| h_surf | npoints |  km | Elevation |
+| p_surf | npoints |  hPa | Surface pressure |
+| u_surf | npoints |  m/s | 10-m zonal wind |
+| v_surf | npoints |  m/s | 10-m medional wind |
+| t2m | npoints |  K | 2-m air temperature |
+| q2m | npoints |  kg/kg | 2-m water pressure |
+| lsmask | npoints | - | Surface type | land = 0; sea = 1; seaice = 2 |
+| p | npoints, nlevels | hPa | Pressure levels | 
+| z | npoints, nlevels | m | Height levels | 
+| t | npoints, nlevels | hPa | Temperature on levels |
+| q | npoints, nlevels | kg/kg | Water vapour on levels |
+| tca | npoints, nlayers | - | Cloud fraction |
+| iwc | npoints, nlayers | kg/m3 | Ice Water Content |
+| lwc | npoints, nlayers | kg/m3 | Liquid Water Content |
+| reff | npoints, nlayers | microns | Cloud droplet effective radius |
+| cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration |
+
+Fortran code:
+
+```Fortran
+  type type_rttov_atm
+     integer, pointer :: &
+          npoints,      & ! Number of profiles to simulate
+          nlevels,      & ! Number of levels
+          nlayers         ! Number of layers
+     real(wp), dimension(:), pointer :: &
+          lat,          & ! Latitude
+          lon,          & ! Longitude
+          t_skin,       & ! Surface skin temperature
+          h_surf,       & ! Surface height
+          p_surf,       & ! Surface pressure
+          u_surf,       & ! U component of surface wind
+          v_surf,       & ! V component of surface wind
+          t2m,          & ! 2 m Temperature
+          q2m,          & ! 2 m Specific humidity
+          lsmask        & ! land-sea mask
+     real(wp), dimension(:,:), pointer :: &
+          p,            & ! Pressure @ model levels
+          z,            & ! Height @ model levels
+          ph,           & ! Pressure @ model half levels
+          t,            & ! Temperature 
+          q               ! Specific humidity
+     real(wp), dimension(:,:), pointer :: &
+          tca,          & ! Cloud fraction
+          iwc,          & ! ice water content
+          lwc,          & ! liquid water content
+          reff,         & ! droplet effective radius
+          cdnc          & ! cloud droplet number concentration
+
+```
