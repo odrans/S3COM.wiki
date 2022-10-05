@@ -2,7 +2,7 @@
 
 **Description:** Pointer array containing the atmospheric description useful for running RTTOV.
 
-**Arrays:** `rttov_atm` (points to `model` but used for smaller number of profiles)
+**Using this type:** `rttov_atm` (points to `model` but used for smaller number of profiles)
 
 | Name | Dimensions | Units | Description | Comments |
 | ---- | ---------- | ----- | ----------- | ------- |
