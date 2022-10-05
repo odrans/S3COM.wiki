@@ -27,6 +27,8 @@ Array (pointer) containing the atmospheric description read by RTTOV
 | reff | npoints, nlayers | microns | Cloud droplet effective radius |
 | cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration | Not used in RTTOV |
 
+<details>
+  <summary> <b>Click for Fortran code</b> </summary>
 Fortran code:
 
 ```Fortran
@@ -60,3 +62,4 @@ Fortran code:
           cdnc          & ! cloud droplet number concentration
 
 ```
+<\details>
