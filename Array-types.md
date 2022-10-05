@@ -1,6 +1,3 @@
-# Array types
-
-
 ### type_rttov_atm
 
 Array (pointer) containing the atmospheric description read by RTTOV
