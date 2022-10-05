@@ -18,14 +18,14 @@ Array (pointer) containing the atmospheric description read by RTTOV
 | q2m | npoints |  kg/kg | 2-m water pressure |
 | lsmask | npoints | - | Surface type | land = 0; sea = 1; seaice = 2 |
 | p | npoints, nlevels | hPa | Pressure levels | 
-| z | npoints, nlevels | m | Height levels | Not used |
+| z | npoints, nlevels | m | Height levels | Not used in RTTOV |
 | t | npoints, nlevels | hPa | Temperature on levels |
 | q | npoints, nlevels | kg/kg | Water vapour on levels |
 | tca | npoints, nlayers | - | Cloud fraction |
 | iwc | npoints, nlayers | kg/m3 | Ice Water Content |
-| lwc | npoints, nlayers | kg/m3 | Liquid Water Content | Not used |
+| lwc | npoints, nlayers | kg/m3 | Liquid Water Content | Not used in RTTOV |
 | reff | npoints, nlayers | microns | Cloud droplet effective radius |
-| cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration | Not used |
+| cdnc | npoints, nlayers | #/m3 | Cloud droplet number concentration | Not used in RTTOV |
 
 Fortran code:
 
