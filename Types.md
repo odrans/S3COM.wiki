@@ -93,7 +93,7 @@ Found in xx
  END TYPE type_model
 
 ```
-<\details>
+</details>
 
 
 # type_rttov_atm
