@@ -6,44 +6,44 @@
 
 | Variable    | Dimensions       | Units                          | Description                                      | RTTOV | Comments          |
 |-------------|------------------|--------------------------------|--------------------------------------------------|-------|-------------------|
-| `npoints`   | -                | -                              | Number of profiles                               |  |
-| `nlevels`   | -                | -                              | Number of vertical levels in profile             |  |                   |
-| `nlayers`   | -                | -                              | Number of vertical layers in profile             |  | nlevels - 1       |
-| `nlon`      | -                | -                              | Number of longitude bins in grid                 | []    |                   |
-| `nlat`      | -                | -                              | Number of latitude bins in grid                  | []    |                   |
-| `mode`      | -                | -                              | Type of input grid                               | []    |                   |
-| `lat`       | npoints          | $\degree \mathrm{N}$           | Latitude                                         | [-]   | -90° to 90°       |
-| `lon`       | npoints          | $\degree \mathrm{E}$           | Longitude                                        | [-]   | 0° - 360°         |
-| `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                 | :x:    | -90° to 90°       |
-| `lon_orig`  | npoints          | $\degree \mathrm{E}$           | Original longitude (if regridded)                | []    | 0° - 360°         |
-| `skt`       | npoints          | $\mathrm{K}$                   | Surface skin temperature                         | []    |                   |
-| `orography` | npoints          | $\mathrm{km}$                  | Elevation                                        | []    |                   |
-| `psfc`      | npoints          | $\mathrm{hPa}$                 | Surface pressure                                 | []    |                   |
-| `u_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | 10-m zonal wind                                  | []    |                   |
-| `v_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | 10-m medional wind                               | []    |                   |
-| `t2m`       | npoints          | $\mathrm{K}$                   | 2-m air temperature                              | []    |                   |
-| `q2m`       | npoints          | $\mathrm{kg}~\mathrm{kg}^{-1}$ | 2-m water pressure                               | []    |                   |
-| `landmask`  | npoints          | -                              | Surface type                                     | []    |                   |
-| `p`         | npoints, nlevels | $\mathrm{hPa}$                 | Pressure levels                                  | []    |                   |
-| `z`         | npoints, nlevels | $\mathrm{m}$                   | Height levels                                    | [-]    | Not used in RTTOV |
-| `dz`        | npoints, nlayer  | $\mathrm{m}$                   | Size of height levels                            | [-]    | Not used in RTTOV |
-| `zh`        | npoints, nlevels | $\mathrm{m}$                   | Height at half levels                            | [-]    | Not used in RTTOV |
-| `t`         | npoints, nlevels | $\mathrm{hPa}$                 | Temperature on levels                            | []    |                   |
-| `q`         | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Water vapour on levels                           | []    |                   |
-| `o3`        | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Ozone concentration on levels                    | []    |                   |
-| `co2`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CO}_2$ concentration on levels          | []    |                   |
-| `ch4`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CH}_4$ concentration on levels          | []    |                   |
-| `n2o`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{N}_2\mathrm{O}$ concentration on levels | []    |                   |
-| `so2`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{SO}_2$ concentration on levels          | []    |                   |
-| `co`        | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CO}$ concentration on levels            | []    |                   |
-| `tca`       | npoints, nlayers | -                              | Cloud fraction                                   | []    |                   |
-| `iwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Ice Water Content                                | []    |                   |
-| `lwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Liquid Water Content                             | [-]    | Not used in RTTOV |
-| `reff`      | npoints, nlayers | $\mu \mathrm{m}$               | Cloud droplet effective radius                   | []    |                   |
-| `cdnc`      | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration               | [-]    | Not used in RTTOV |
-| `qnc`       | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration               | [-]    | Not used in RTTOV |
-| `qr`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mass mixing ratio                           | [-]    | Not used in RTTOV |
-| `qs`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mass mixing ratio                           | [-]    | Not used in RTTOV |
+| `npoints`   | -                | -                              | Number of profiles                               |       |                   |
+| `nlevels`   | -                | -                              | Number of vertical levels in profile             |       |                   |
+| `nlayers`   | -                | -                              | Number of vertical layers in profile             |       | nlevels - 1       |
+| `nlat`      | -                | -                              | Number of latitude bins in grid                  |       |                   |
+| `nlon`      | -                | -                              | Number of longitude bins in grid                 |       |                   |
+| `mode`      | -                | -                              | Type of input grid                               |       |                   |
+| `lat`       | npoints          | $\degree \mathrm{N}$           | Latitude                                         |       | -90° to 90°       |
+| `lon`       | npoints          | $\degree \mathrm{E}$           | Longitude                                        |       | 0° - 360°         |
+| `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                 | :x:   | -90° to 90°       |
+| `lon_orig`  | npoints          | $\degree \mathrm{E}$           | Original longitude (if regridded)                |       | 0° - 360°         |
+| `skt`       | npoints          | $\mathrm{K}$                   | Surface skin temperature                         |       |                   |
+| `orography` | npoints          | $\mathrm{km}$                  | Elevation                                        |       |                   |
+| `psfc`      | npoints          | $\mathrm{hPa}$                 | Surface pressure                                 |       |                   |
+| `u_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | 10-m zonal wind                                  |       |                   |
+| `v_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | 10-m medional wind                               |       |                   |
+| `t2m`       | npoints          | $\mathrm{K}$                   | 2-m air temperature                              |       |                   |
+| `q2m`       | npoints          | $\mathrm{kg}~\mathrm{kg}^{-1}$ | 2-m water pressure                               |       |                   |
+| `landmask`  | npoints          | -                              | Surface type                                     |       |                   |
+| `p`         | npoints, nlevels | $\mathrm{hPa}$                 | Pressure levels                                  |       |                   |
+| `z`         | npoints, nlevels | $\mathrm{m}$                   | Height levels                                    |       | Not used in RTTOV |
+| `dz`        | npoints, nlayer  | $\mathrm{m}$                   | Size of height levels                            |       | Not used in RTTOV |
+| `zh`        | npoints, nlevels | $\mathrm{m}$                   | Height at half levels                            |       | Not used in RTTOV |
+| `t`         | npoints, nlevels | $\mathrm{hPa}$                 | Temperature on levels                            |       |                   |
+| `q`         | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Water vapour on levels                           |       |                   |
+| `o3`        | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Ozone concentration on levels                    |       |                   |
+| `co2`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CO}_2$ concentration on levels          |       |                   |
+| `ch4`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CH}_4$ concentration on levels          |       |                   |
+| `n2o`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{N}_2\mathrm{O}$ concentration on levels |       |                   |
+| `so2`       | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{SO}_2$ concentration on levels          |       |                   |
+| `co`        | npoints, nlevels | $\mathrm{kg}~\mathrm{kg}^{-1}$ | $\mathrm{CO}$ concentration on levels            |       |                   |
+| `tca`       | npoints, nlayers | -                              | Cloud fraction                                   |       |                   |
+| `iwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Ice Water Content                                |       |                   |
+| `lwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Liquid Water Content                             |       | Not used in RTTOV |
+| `reff`      | npoints, nlayers | $\mu \mathrm{m}$               | Cloud droplet effective radius                   |       |                   |
+| `cdnc`      | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration               |       | Not used in RTTOV |
+| `qnc`       | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration               |       | Not used in RTTOV |
+| `qr`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mass mixing ratio                           |       | Not used in RTTOV |
+| `qs`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mass mixing ratio                           |       | Not used in RTTOV |
 
 
 <details>
