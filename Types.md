@@ -6,15 +6,15 @@
 
 | Variable    | Dimensions       | Units                          | Description                                      | RTTOV | Comments          |
 |-------------|------------------|--------------------------------|--------------------------------------------------|-------|-------------------|
-| `npoints`   | -                | -                              | Number of profiles                               | []    |                   |
-| `nlevels`   | -                | -                              | Number of vertical levels in profile             | [-]   |                   |
-| `nlayers`   | -                | -                              | Number of vertical layers in profile             | [-]   | nlevels - 1       |
+| `npoints`   | -                | -                              | Number of profiles                               |  |
+| `nlevels`   | -                | -                              | Number of vertical levels in profile             |  |                   |
+| `nlayers`   | -                | -                              | Number of vertical layers in profile             |  | nlevels - 1       |
 | `nlon`      | -                | -                              | Number of longitude bins in grid                 | []    |                   |
 | `nlat`      | -                | -                              | Number of latitude bins in grid                  | []    |                   |
 | `mode`      | -                | -                              | Type of input grid                               | []    |                   |
 | `lat`       | npoints          | $\degree \mathrm{N}$           | Latitude                                         | [-]   | -90° to 90°       |
 | `lon`       | npoints          | $\degree \mathrm{E}$           | Longitude                                        | [-]   | 0° - 360°         |
-| `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                 | []    | -90° to 90°       |
+| `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                 | :x:    | -90° to 90°       |
 | `lon_orig`  | npoints          | $\degree \mathrm{E}$           | Original longitude (if regridded)                | []    | 0° - 360°         |
 | `skt`       | npoints          | $\mathrm{K}$                   | Surface skin temperature                         | []    |                   |
 | `orography` | npoints          | $\mathrm{km}$                  | Elevation                                        | []    |                   |
