@@ -2,56 +2,56 @@
 
 **Description:** Containing the atmospheric quantities extract from ICON (directly or post-processe)
 
-| Variable    | Dimensions | Units                        | Description                                        | ICON variable  | Comments    |
-|-------------|------------|------------------------------|----------------------------------------------------|----------------|-------------|
-| `nlevels`   |            |                              |                                                    |                |             |
-| `npoints`   |            |                              |                                                    |                |             |
-| `nlat`      |            |                              |                                                    |                |             |
-| `nlon`      |            |                              |                                                    |                |             |
-| `mode`      |            |                              |                                                    |                |             |
-| `height`    |            |                              |                                                    |                |             |
-| `lat`       | npoints    | $\degree \mathrm{N}$         | Latitude                                           | `lat`          | -90° to 90° |
-| `lon`       | npoints    | $\degree \mathrm{E}$         | Longitude                                          | `lon`          | 0° - 360°   |
-| `lat_orig`  | npoints    | $\degree \mathrm{N}$         | Original latitude (if regridded)                   | `lat`          | -90° to 90° |
-| `lon_orig`  | npoints    | $\degree \mathrm{E}$         | Original longitude (if regridded)                  | `lon`          | 0° - 360°   |
-| `orography` | npoints    | $\mathrm{km}$                | Elevation                                          | `topography_c` |             |
-| `landmask`  | npoints    | -                            | Surface type                                       | `FR_LAND`      |             |
-| `skt`       | npoints    | $\mathrm{K}$                 | Surface skin temperature                           | `t_s`          |             |
-| `psfc`      | npoints    | $\mathrm{hPa}$               | Surface pressure                                   | `ps`           |             |
-| `t2m`       |            |                              | 2m temperature (K)                                 | `tas`          |             |
-| `q2m`       |            |                              | 2m specific water vapor content (kg/kg)            | `huss`         |             |
-| `u_wind`    |            | $\mathrm{m}~\mathrm{s}^{-1}$ | U-component of wind                                | `u_10m`        |             |
-| `v_wind`    |            |                              | V-component of wind (m/s)                          | `v_10m`        |             |
-| `p`         |            |                              | Model pressure levels (pa)                         | `pres`         |             |
-| `z`         |            |                              | Model level height (m)                             | `z_mc`         |             |
-| `zh`        |            |                              | Model level height at half-levels (m)              | `z_ifc`        |             |
-| `dz`        |            |                              | Layer thickness (m)                                |                |             |
-| `t`         |            |                              | Temperature (K)                                    | `ta`           |             |
-| `sh`        |            |                              | Specific humidity                                  | `hus`          |             |
-| `tca`       |            |                              | Total cloud fraction (0-1)                         | `clc`          |             |
-| `clw`       |            |                              | Specific cloud water content (kg/kg)               | `clw`          |             |
-| `cli`       |            |                              | Specific cloud ice content (kg/kg)                 | `cli`          |             |
-| `qnc`       |            |                              | Cloud droplet number concentration (particules/kg) | `qnc`          |             |
-| `qr`        |            |                              | Rain mixing ratio (kg/kg)                          | `qr`           |             |
-| `qs`        |            |                              | Snow mixing ratio (kg/kg)                          | `qs`           |             |
-| `lwc`       |            |                              | Liquid water content (kg/m3)                       |                |             |
-| `iwc`       |            |                              | Ice water content (kg/m3)                          |                |             |
-| `t_celcius` |            |                              | Temperature (degrees Celcius)                      |                |             |
-| `e_sat`     |            |                              | Saturation vapour pressure of water (Pa)           |                |             |
-| `ssh`       |            |                              | Saturation specific humidity (kg/kg)               |                |             |
-| `wv`        |            |                              | Humidity ratio (0-1)                               |                |             |
-| `rh`        |            |                              | Relative humidity (%)                              |                |             |
-| `pv`        |            |                              | Pressure of water vapour (Pa)                      |                |             |
-| `pd`        |            |                              | Pressure of dry air (Pa)                           |                |             |
-| `rho`       |            |                              | Air density used for liquid clouds (kg/m3)         |                |             |
-| `rho_atm`   |            |                              | Air density used for ice clouds (kg/m3)            |                |             |
-| `cdnc`      |            |                              | Cloud droplet number concentration (1/m3)          |                |             |
-| `Reff`      |            |                              | Cloud liquid water effective radius (m)            |                |             |
-| `Deff`      |            |                              | Cloud liquid water effective diameter (m)          |                |             |
-| `beta_ext`  |            |                              | Cloud extinction coefficient (1/m)                 |                |             |
-| `tv`        |            |                              | Virtual temperature (K)                            |                |             |
-| `dz_cod`    |            |                              | Layer thickness (m)                                |                |             |
-| `cod`       |            |                              | Cloud optical depth (unitless)                     |                |             |
+| Variable    | Dimensions       | Units                          | Description                                        | ICON variable  | Comments    |
+|-------------|------------------|--------------------------------|----------------------------------------------------|----------------|-------------|
+| `nlevels`   |                  |                                |                                                    |                |             |
+| `npoints`   |                  |                                |                                                    |                |             |
+| `nlat`      |                  |                                |                                                    |                |             |
+| `nlon`      |                  |                                |                                                    |                |             |
+| `mode`      |                  |                                |                                                    |                |             |
+| `height`    |                  |                                |                                                    |                |             |
+| `lat`       | npoints          | $\degree \mathrm{N}$           | Latitude                                           | `lat`          | -90° to 90° |
+| `lon`       | npoints          | $\degree \mathrm{E}$           | Longitude                                          | `lon`          | 0° - 360°   |
+| `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                   | `lat`          | -90° to 90° |
+| `lon_orig`  | npoints          | $\degree \mathrm{E}$           | Original longitude (if regridded)                  | `lon`          | 0° - 360°   |
+| `orography` | npoints          | $\mathrm{m}$                   | Elevation                                          | `topography_c` |             |
+| `landmask`  | npoints          | -                              | Surface type                                       | `FR_LAND`      |             |
+| `skt`       | npoints          | $\mathrm{K}$                   | Surface skin temperature                           | `t_s`          |             |
+| `psfc`      | npoints          | $\mathrm{Pa}$                  | Surface pressure                                   | `ps`           |             |
+| `t2m`       | npoints          | $\mathrm{K}$                   | 2m temperature (K)                                 | `tas`          |             |
+| `q2m`       | npoints          | $\mathrm{kg}~\mathrm{kg}^{-1}$ | 2m specific water vapor content (kg/kg)            | `huss`         |             |
+| `u_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | U-component of wind                                | `u_10m`        |             |
+| `v_wind`    | npoints          | $\mathrm{m}~\mathrm{s}^{-1}$   | V-component of wind (m/s)                          | `v_10m`        |             |
+| `p`         | npoints, nlayers | $\mathrm{Pa}$                  | Model pressure levels (pa)                         | `pres`         |             |
+| `z`         | npoints, nlayers | $\mathrm{m}$                   | Model level height (m)                             | `z_mc`         |             |
+| `zh`        | npoints, nlevels | $\mathrm{m}$                   | Model level height at half-levels (m)              | `z_ifc`        |             |
+| `dz`        | npoints, nlayers | $\mathrm{m}$                   | Layer thickness (m)                                |                |             |
+| `t`         | npoints, nlayers | $\mathrm{K}$                   | Temperature (K)                                    | `ta`           |             |
+| `sh`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific humidity                                  | `hus`          |             |
+| `tca`       | npoints, nlayers | -                              | Total cloud fraction (0-1)                         | `clc`          |             |
+| `clw`       | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific cloud water content (kg/kg)               | `clw`          |             |
+| `cli`       | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific cloud ice content (kg/kg)                 | `cli`          |             |
+| `qnc`       | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration (particules/kg) | `qnc`          |             |
+| `qr`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mixing ratio (kg/kg)                          | `qr`           |             |
+| `qs`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mixing ratio (kg/kg)                          | `qs`           |             |
+| `lwc`       |                  |                                | Liquid water content (kg/m3)                       |                |             |
+| `iwc`       |                  |                                | Ice water content (kg/m3)                          |                |             |
+| `t_celcius` |                  |                                | Temperature (degrees Celcius)                      |                |             |
+| `e_sat`     |                  |                                | Saturation vapour pressure of water (Pa)           |                |             |
+| `ssh`       |                  |                                | Saturation specific humidity (kg/kg)               |                |             |
+| `wv`        |                  |                                | Humidity ratio (0-1)                               |                |             |
+| `rh`        |                  |                                | Relative humidity (%)                              |                |             |
+| `pv`        |                  |                                | Pressure of water vapour (Pa)                      |                |             |
+| `pd`        |                  |                                | Pressure of dry air (Pa)                           |                |             |
+| `rho`       |                  |                                | Air density used for liquid clouds (kg/m3)         |                |             |
+| `rho_atm`   |                  |                                | Air density used for ice clouds (kg/m3)            |                |             |
+| `cdnc`      |                  |                                | Cloud droplet number concentration (1/m3)          |                |             |
+| `Reff`      |                  |                                | Cloud liquid water effective radius (m)            |                |             |
+| `Deff`      |                  |                                | Cloud liquid water effective diameter (m)          |                |             |
+| `beta_ext`  |                  |                                | Cloud extinction coefficient (1/m)                 |                |             |
+| `tv`        |                  |                                | Virtual temperature (K)                            |                |             |
+| `dz_cod`    |                  |                                | Layer thickness (m)                                |                |             |
+| `cod`       |                  |                                | Cloud optical depth (unitless)                     |                |             |
     
      
 
