@@ -34,24 +34,24 @@
 | `qnc`       |            |                              | Cloud droplet number concentration (particules/kg) | `qnc`          |             |
 | `qr`        |            |                              | Rain mixing ratio (kg/kg)                          | `qr`           |             |
 | `qs`        |            |                              | Snow mixing ratio (kg/kg)                          | `qs`           |             |
-| lwc         |            |                              | Liquid water content (kg/m3)                       |                |             |
-| iwc         |            |                              | Ice water content (kg/m3)                          |                |             |
-| t_celcius   |            |                              | Temperature (degrees Celcius)                      |                |             |
-| e_sat       |            |                              | Saturation vapour pressure of water (Pa)           |                |             |
-| ssh         |            |                              | Saturation specific humidity (kg/kg)               |                |             |
-| wv          |            |                              | Humidity ratio (0-1)                               |                |             |
-| rh          |            |                              | Relative humidity (%)                              |                |             |
-| pv          |            |                              | Pressure of water vapour (Pa)                      |                |             |
-| pd          |            |                              | Pressure of dry air (Pa)                           |                |             |
-| rho         |            |                              | Air density used for liquid clouds (kg/m3)         |                |             |
-| rho_atm     |            |                              | Air density used for ice clouds (kg/m3)            |                |             |
-| cdnc        |            |                              | Cloud droplet number concentration (1/m3)          |                |             |
-| Reff        |            |                              | Cloud liquid water effective radius (m)            |                |             |
-| Deff        |            |                              | Cloud liquid water effective diameter (m)          |                |             |
-| beta_ext    |            |                              | Cloud extinction coefficient (1/m)                 |                |             |
-| tv          |            |                              | Virtual temperature (K)                            |                |             |
-| dz_cod      |            |                              | Layer thickness (m)                                |                |             |
-| cod         |            |                              | Cloud optical depth (unitless)                     |                |             |
+| `lwc`       |            |                              | Liquid water content (kg/m3)                       |                |             |
+| `iwc`       |            |                              | Ice water content (kg/m3)                          |                |             |
+| `t_celcius` |            |                              | Temperature (degrees Celcius)                      |                |             |
+| `e_sat`     |            |                              | Saturation vapour pressure of water (Pa)           |                |             |
+| `ssh`       |            |                              | Saturation specific humidity (kg/kg)               |                |             |
+| `wv`        |            |                              | Humidity ratio (0-1)                               |                |             |
+| `rh`        |            |                              | Relative humidity (%)                              |                |             |
+| `pv`        |            |                              | Pressure of water vapour (Pa)                      |                |             |
+| `pd`        |            |                              | Pressure of dry air (Pa)                           |                |             |
+| `rho`       |            |                              | Air density used for liquid clouds (kg/m3)         |                |             |
+| `rho_atm`   |            |                              | Air density used for ice clouds (kg/m3)            |                |             |
+| `cdnc`      |            |                              | Cloud droplet number concentration (1/m3)          |                |             |
+| `Reff`      |            |                              | Cloud liquid water effective radius (m)            |                |             |
+| `Deff`      |            |                              | Cloud liquid water effective diameter (m)          |                |             |
+| `beta_ext`  |            |                              | Cloud extinction coefficient (1/m)                 |                |             |
+| `tv`        |            |                              | Virtual temperature (K)                            |                |             |
+| `dz_cod`    |            |                              | Layer thickness (m)                                |                |             |
+| `cod`       |            |                              | Cloud optical depth (unitless)                     |                |             |
     
      
 
