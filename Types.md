@@ -34,12 +34,12 @@
 | `qr`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mixing ratio (kg/kg)                          | `qr`           |                                  |
 | `qs`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mixing ratio (kg/kg)                          | `qs`           |                                  |
 | `dz`        | npoints, nlayers | $\mathrm{m}$                   | Layer thickness (m)                                | -              |                                  |
-| `rho`       | npoints, nlayers |                                | Air density used for liquid clouds (kg/m3)         |                |                                  |
-| `tv`        | npoints, nlayers |                                | Virtual temperature (K)                            |                |                                  |
-| `lwc`       | npoints, nlayers |                                | Liquid water content (kg/m3)                       | -              |                                  |
-| `iwc`       | npoints, nlayers |                                | Ice water content (kg/m3)                          | -              |                                  |
-| `cdnc`      |                  |                                | Cloud droplet number concentration (1/m3)          |                |                                  |
-| `Reff`      |                  |                                | Cloud liquid water effective radius (m)            |                |                                  |    
+| `rho`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Moist air density (kg/m3)                          | -              |                                  |
+| `tv`        | npoints, nlayers | $\mathrm{K}$                   | Virtual temperature (K)                            | -              |                                  |
+| `lwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Liquid water content (kg/m3)                       | -              |                                  |
+| `iwc`       | npoints, nlayers | $\mathrm{kg}~\mathrm{m}^{-3}$  | Ice water content (kg/m3)                          | -              |                                  |
+| `cdnc`      |                  | $\mathrm{m}^{-3}$              | Cloud droplet number concentration (1/m3)          | -              |                                  |
+| `Reff`      |                  | $\mu \mathrm{m}$               | Cloud liquid water effective radius (m)            | -              |                                  |
 
 <details>
 <summary> <b>Click for Fortran code</b> </summary>
