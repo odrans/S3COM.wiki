@@ -4,12 +4,12 @@
 
 | Variable    | Dimensions       | Units                          | Description                                        | ICON variable  | Comments                         |
 |-------------|------------------|--------------------------------|----------------------------------------------------|----------------|----------------------------------|
-| `nlevels`   |                  |                                |                                                    |                |                                  |
-| `npoints`   |                  |                                |                                                    |                |                                  |
 | `nlat`      |                  |                                |                                                    |                |                                  |
 | `nlon`      |                  |                                |                                                    |                |                                  |
-| `mode`      |                  |                                | Type of horizontal grid coordinates                |                | 1: track, 2: lon-lat, 3: lat-lon |
 | `height`    |                  |                                |                                                    |                |                                  |
+| `mode`      |                  |                                | Type of horizontal grid coordinates                |                | 1: track, 2: lon-lat, 3: lat-lon |
+| `nlevels`   |                  |                                |                                                    |                |                                  |
+| `npoints`   |                  |                                |                                                    |                |                                  |
 | `lat`       | npoints          | $\degree \mathrm{N}$           | Latitude                                           | `lat`          | -90° to 90°                      |
 | `lon`       | npoints          | $\degree \mathrm{E}$           | Longitude                                          | `lon`          | 0° - 360°                        |
 | `lat_orig`  | npoints          | $\degree \mathrm{N}$           | Original latitude (if regridded)                   | `lat`          | -90° to 90°                      |
@@ -25,35 +25,72 @@
 | `p`         | npoints, nlayers | $\mathrm{Pa}$                  | Model pressure levels (pa)                         | `pres`         |                                  |
 | `z`         | npoints, nlayers | $\mathrm{m}$                   | Model level height (m)                             | `z_mc`         |                                  |
 | `zh`        | npoints, nlevels | $\mathrm{m}$                   | Model level height at half-levels (m)              | `z_ifc`        |                                  |
-| `dz`        | npoints, nlayers | $\mathrm{m}$                   | Layer thickness (m)                                |                |                                  |
 | `t`         | npoints, nlayers | $\mathrm{K}$                   | Temperature (K)                                    | `ta`           |                                  |
-| `sh`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific humidity                                  | `hus`          |                                  |
+| `q`         | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific humidity                                  | `hus`          |                                  |
 | `tca`       | npoints, nlayers | -                              | Total cloud fraction (0-1)                         | `clc`          |                                  |
 | `clw`       | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific cloud water content (kg/kg)               | `clw`          |                                  |
 | `cli`       | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Specific cloud ice content (kg/kg)                 | `cli`          |                                  |
 | `qnc`       | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration (particules/kg) | `qnc`          |                                  |
 | `qr`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mixing ratio (kg/kg)                          | `qr`           |                                  |
 | `qs`        | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mixing ratio (kg/kg)                          | `qs`           |                                  |
-| `lwc`       |                  |                                | Liquid water content (kg/m3)                       |                |                                  |
-| `iwc`       |                  |                                | Ice water content (kg/m3)                          |                |                                  |
-| `t_celcius` |                  |                                | Temperature (degrees Celcius)                      |                |                                  |
-| `e_sat`     |                  |                                | Saturation vapour pressure of water (Pa)           |                |                                  |
-| `ssh`       |                  |                                | Saturation specific humidity (kg/kg)               |                |                                  |
-| `wv`        |                  |                                | Humidity ratio (0-1)                               |                |                                  |
-| `rh`        |                  |                                | Relative humidity (%)                              |                |                                  |
-| `pv`        |                  |                                | Pressure of water vapour (Pa)                      |                |                                  |
-| `pd`        |                  |                                | Pressure of dry air (Pa)                           |                |                                  |
-| `rho`       |                  |                                | Air density used for liquid clouds (kg/m3)         |                |                                  |
-| `rho_atm`   |                  |                                | Air density used for ice clouds (kg/m3)            |                |                                  |
+| `dz`        | npoints, nlayers | $\mathrm{m}$                   | Layer thickness (m)                                | -              |                                  |
+| `rho`       | npoints, nlayers |                                | Air density used for liquid clouds (kg/m3)         |                |                                  |
+| `tv`        | npoints, nlayers |                                | Virtual temperature (K)                            |                |                                  |
+| `lwc`       | npoints, nlayers |                                | Liquid water content (kg/m3)                       | -              |                                  |
+| `iwc`       | npoints, nlayers |                                | Ice water content (kg/m3)                          | -              |                                  |
 | `cdnc`      |                  |                                | Cloud droplet number concentration (1/m3)          |                |                                  |
-| `Reff`      |                  |                                | Cloud liquid water effective radius (m)            |                |                                  |
-| `Deff`      |                  |                                | Cloud liquid water effective diameter (m)          |                |                                  |
-| `beta_ext`  |                  |                                | Cloud extinction coefficient (1/m)                 |                |                                  |
-| `tv`        |                  |                                | Virtual temperature (K)                            |                |                                  |
-| `dz_cod`    |                  |                                | Layer thickness (m)                                |                |                                  |
-| `cod`       |                  |                                | Cloud optical depth (unitless)                     |                |                                  |
-    
-     
+| `Reff`      |                  |                                | Cloud liquid water effective radius (m)            |                |                                  |    
+
+<details>
+<summary> <b>Click for Fortran code</b> </summary>
+
+Found in xx
+
+```Fortran
+  TYPE type_icon
+     INTEGER(KIND=4) :: &
+          nlevels, &
+          npoints, &
+          nlat, &
+          nlon, &
+          mode
+     INTEGER(KIND=4), DIMENSION(:), ALLOCATABLE :: &
+          height ! height index
+     REAL(wp), DIMENSION(:), ALLOCATABLE :: &
+          lon_orig,                           & !Longitude that won't be regridded (degrees east)
+          lat_orig,                           & !Latitude  that won't be regridded (degress north)
+          lon,                                & !Longitude (degrees east)
+          lat,                                & !Latitude (degress north)
+          orography,                          & !Surface height
+          landmask,                           & !Land/sea mask (0/1)
+          psfc,                               & !Surface pressure (Pa)
+          skt,                                & !Skin temperature (K)
+          t2m,                                & !2m temperature (K)
+          q2m,                                & !2m specific water vapor content (kg/kg)
+          u_wind,                             & !U-component of wind (m/s)
+          v_wind                                !V-component of wind (m/s)
+     REAL(wp), DIMENSION(:,:), ALLOCATABLE :: &
+          p,                                    & !Model pressure levels (pa)
+          z,                                    & !Model level height (m)
+          zh,                                   & !Model level height at half-levels (m)
+          t,                                    & !Temperature (K)
+          q,                                    & !Specific humidity (kg/kg)
+          tca,                                  & !Total cloud fraction (0-1)
+          clw,                                  & !Specific cloud water content (kg/kg)
+          cli,                                  & !Specific cloud ice content (kg/kg)
+          qnc,                                  & !Cloud droplet number concentration (particules/kg)
+          qr,                                   & !Rain mixing ratio (kg/kg)
+          qs,                                   & !Snow mixing ratio (kg/kg)
+          dz,                                   & !Layer thickness (m)
+          rho,                                  & !Air density used for liquid clouds (kg/m3)
+          tv,                                   & !Virtual temperature (K)
+          lwc,                                  & !Liquid water content (kg/m3)
+          iwc,                                  & !Ice water content (kg/m3)
+          cdnc,                                 & !Cloud droplet number concentration (1/m3)
+          Reff                                    !Cloud liquid water effective radius (m)
+```
+</details>
+
 
 # type_model
 
