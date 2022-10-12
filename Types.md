@@ -41,57 +41,6 @@
 | `cdnc`      | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration  |                |                                  |
 | `Reff`      | npoints, nlayers | $\mu \mathrm{m}$               | Cloud droplet effective radius      |                |                                  |
 
-<details>
-<summary> <b>Click for Fortran code</b> </summary>
-
-Found in xx
-
-```Fortran
-  TYPE type_icon
-     INTEGER(KIND=4) :: &
-          nlevels, &
-          npoints, &
-          nlat, &
-          nlon, &
-          mode
-     INTEGER(KIND=4), DIMENSION(:), ALLOCATABLE :: &
-          height ! height index
-     REAL(wp), DIMENSION(:), ALLOCATABLE :: &
-          lon_orig,                           & !Longitude that won't be regridded (degrees east)
-          lat_orig,                           & !Latitude  that won't be regridded (degress north)
-          lon,                                & !Longitude (degrees east)
-          lat,                                & !Latitude (degress north)
-          orography,                          & !Surface height
-          landmask,                           & !Land/sea mask (0/1)
-          psfc,                               & !Surface pressure (Pa)
-          skt,                                & !Skin temperature (K)
-          t2m,                                & !2m temperature (K)
-          q2m,                                & !2m specific water vapor content (kg/kg)
-          u_wind,                             & !U-component of wind (m/s)
-          v_wind                                !V-component of wind (m/s)
-     REAL(wp), DIMENSION(:,:), ALLOCATABLE :: &
-          p,                                    & !Model pressure levels (pa)
-          z,                                    & !Model level height (m)
-          zh,                                   & !Model level height at half-levels (m)
-          t,                                    & !Temperature (K)
-          q,                                    & !Specific humidity (kg/kg)
-          tca,                                  & !Total cloud fraction (0-1)
-          clw,                                  & !Specific cloud water content (kg/kg)
-          cli,                                  & !Specific cloud ice content (kg/kg)
-          qnc,                                  & !Cloud droplet number concentration (particules/kg)
-          qr,                                   & !Rain mixing ratio (kg/kg)
-          qs,                                   & !Snow mixing ratio (kg/kg)
-          dz,                                   & !Layer thickness (m)
-          rho,                                  & !Air density used for liquid clouds (kg/m3)
-          tv,                                   & !Virtual temperature (K)
-          lwc,                                  & !Liquid water content (kg/m3)
-          iwc,                                  & !Ice water content (kg/m3)
-          cdnc,                                 & !Cloud droplet number concentration (1/m3)
-          Reff                                    !Cloud liquid water effective radius (m)
-```
-</details>
-
-
 # type_model
 
 **Description:** Containing the physical description of the atmospheric model (read from inputs)
@@ -143,57 +92,6 @@ Found in xx
 | `qr`          | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Rain mass mixing ratio                           | :x:   |             |
 | `qs`          | npoints, nlayers | $\mathrm{kg}~\mathrm{kg}^{-1}$ | Snow mass mixing ratio                           | :x:   |             |
 
-
-<details>
-  <summary> <b>Click for Fortran code</b> </summary>
-
-Found in xx
-
-```Fortran
-  TYPE type_model
-     INTEGER(KIND=4) :: &
-          Nlevels, Npoints, Nlat, Nlon, mode !Dimensions
-     INTEGER(KIND=4), DIMENSION(:), ALLOCATABLE :: &
-          height
-     REAL(wp), DIMENSION(:), ALLOCATABLE :: &
-          lon_orig,                           & !Longitude that won't be regridded (degrees east)
-          lat_orig,                           & !Latitude  that won't be regridded (degress north)
-          lon,                                & !Longitude (degrees east)
-          lat,                                & !Latitude (degress north)
-          orography,                          & !Surface height
-          landmask,                           & !Land/sea mask (0/1)
-          psfc,                               & !Surface pressure (Pa)
-          skt,                                & !Skin temperature (K)
-          t2m,                                & !2m temperature (K)
-          q2m,                                & !2m specific water vapor content (kg/kg)
-          u_wind,                             & !U-component of wind (m/s)
-          v_wind                                !V-component of wind (m/s)
-     REAL(wp), DIMENSION(:,:), ALLOCATABLE :: &
-          co2,                                & !Carbon dioxide
-          ch4,                                & !Methane
-          n2o,                                & !n2o
-          so2,                                & !so2
-          co,                                 & !Carbon monoxide
-          p,                                  & !Model pressure levels (pa)
-          z,                                  & !Model level height (m)
-          zh,                                 & !Model level height at half-levels (m)
-          dz,                                 & !Layer thickness (m)
-          t,                                  & !Temperature (K)
-          sh,                                 & !Specific humidity (kg/kg)
-          tca,                                & !Total cloud fraction (0-1)
-          qnc,                                & !Cloud droplet number concentration (particules/kg)
-          qr,                                 & !Rain mixing ratio (kg/kg)
-          qs,                                 & !Snow mixing ratio (kg/kg)
-          lwc,                                & !Liquid water content (kg/m3)
-          iwc,                                & !Ice water content (kg/m3)
-          cdnc,                               & !Cloud droplet number concentration (1/m3)
-          Reff                                  !Cloud liquid water effective radius (m)
- END TYPE type_model
-
-```
-</details>
-
-
 # type_rttov_atm
 
 **Description:** Pointer array containing the physical description of the atmospheric model necessary to run RTTOV.
@@ -233,47 +131,3 @@ Found in xx
 | `reff`      | npoints, nlayers | $\mu \mathrm{m}$               | Cloud droplet effective radius                   |                               |
 | `cdnc`      | npoints, nlayers | $\mathrm{m}^{-3}$              | Cloud droplet number concentration               | Not used in RTTOV             |
 
-
-<details>
-  <summary> <b>Click for Fortran code</b> </summary>
-
-Found in xx
-
-```Fortran
-  type type_rttov_atm
-     integer, pointer :: &
-          npoints,       & ! Number of profiles to simulate
-          nlevels,       & ! Number of levels
-          nlayers,       & ! Number of layers
-          idx_start,     & ! Starting index for subset profile
-          idx_end          ! Ending index for subset profile
-     real(wp), dimension(:), pointer :: &
-          lat,          & ! Latitude
-          lon,          & ! Longitude
-          t_skin,       & ! Surface skin temperature
-          h_surf,       & ! Surface height
-          p_surf,       & ! Surface pressure
-          u_surf,       & ! U component of surface wind
-          v_surf,       & ! V component of surface wind
-          t2m,          & ! 2-m Temperature
-          q2m,          & ! 2-m Specific humidity
-          lsmask          ! land-sea mask
-     real(wp), dimension(:,:), pointer :: &
-          p,            & ! Pressure @ model levels
-          z,            & ! Height @ model levels
-          t,            & ! Temperature
-          q,            & ! Specific humidity
-          o3,           & ! Ozone
-          co2,          & ! Carbon dioxide
-          ch4,          & ! Methane
-          n2o,          & ! n2o
-          so2,          & ! so2
-          co,           & ! Carbon monoxide
-          tca,          & ! Cloud fraction
-          iwc,          & ! ice water content
-          lwc,          & ! liquid water content
-          reff,         & ! droplet effective radius
-          cdnc            ! cloud droplet number concentration
-  end type type_rttov_atm
-```
-<\details>
